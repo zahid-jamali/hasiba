@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Locale } from '@/i18n/types';
 import { getDictionary } from '@/i18n';
@@ -20,11 +20,13 @@ import { useDigits } from '@/context/DigitsContext';
 interface AgeBornYearPageProps {
   year: number;
   locale: Locale;
+  initialDateIso: string;
 }
 
 export const AgeBornYearPage: React.FC<AgeBornYearPageProps> = ({
   year,
   locale,
+  initialDateIso,
 }) => {
   const { formatDigits } = useDigits();
   const t = getDictionary(locale);
@@ -43,7 +45,17 @@ export const AgeBornYearPage: React.FC<AgeBornYearPageProps> = ({
       : `${formatDigits(startHijri)} – ${formatDigits(endHijri)} ${isAr ? 'هـ' : 'AH'}`;
 
   // 12-month table calculating exact current age by month of birth
-  const now = new Date();
+  const [now, setNow] = useState(() => new Date(initialDateIso));
+  useEffect(() => setNow(new Date()), []);
+
+  const oldestAge = now.getUTCFullYear() - year;
+  const youngestAge = now.getUTCMonth() === 11 && now.getUTCDate() === 31
+    ? oldestAge
+    : oldestAge - 1;
+  const ageText = youngestAge === oldestAge
+    ? formatDigits(oldestAge)
+    : `${formatDigits(youngestAge)}–${formatDigits(oldestAge)}`;
+
   const monthlyAges = Array.from({ length: 12 }, (_, i) => {
     const month = i + 1;
     const monthName = isAr ? GREGORIAN_MONTH_NAMES_AR[i] : GREGORIAN_MONTH_NAMES_EN[i];
@@ -90,6 +102,11 @@ export const AgeBornYearPage: React.FC<AgeBornYearPageProps> = ({
               ? `كم عمري إذا كنت مواليد سنة ${formatDigits(year)}؟`
               : `How Old Am I If I Was Born in ${formatDigits(year)}?`}
           </h1>
+          <p className="mt-2 text-base font-semibold text-slate-900 dark:text-slate-100">
+            {isAr
+              ? `عمر مواليد ${formatDigits(year)} اليوم ${ageText} سنة ميلادية حسب تاريخ الميلاد.`
+              : `People born in ${formatDigits(year)} are ${ageText} years old today, depending on their birthday.`}
+          </p>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
             {isAr
               ? `حساب دقيق لعمر مواليد عام ${formatDigits(year)} م بالسنوات والأشهر والأيام بالتقويمين الميلادي والهجري (${overlappingHijriText}).`
@@ -146,7 +163,7 @@ export const AgeBornYearPage: React.FC<AgeBornYearPageProps> = ({
               : `Age Table for Births in ${formatDigits(year)} by Month`}
           </h2>
           <span className="text-xs text-slate-500 dark:text-slate-400">
-            {isAr ? 'محسوب حتى اليوم الحالي' : 'Calculated as of today'}
+            {isAr ? 'الحساب يفترض الميلاد في أول يوم من كل شهر' : 'Ages assume a birthday on the first of each month'}
           </span>
         </div>
 

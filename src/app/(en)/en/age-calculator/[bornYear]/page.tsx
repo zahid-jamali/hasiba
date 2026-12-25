@@ -41,5 +41,5 @@ export default async function EnglishAgeBornYearRoute({ params }: PageProps) {
     notFound();
   }
 
-  return <AgeBornYearPage year={year} locale="en" />;
+  return <AgeBornYearPage year={year} locale="en" initialDateIso={new Date().toISOString()} />;
 }

@@ -2,7 +2,7 @@ import { ToolContent } from '../types';
 
 export const content: ToolContent = {
   title: 'Hijri Date Today',
-  metaTitle: 'Hijri Date Today & Islamic Calendar Converter | Hasiba',
+  metaTitle: 'Hijri Date Today and Gregorian Date',
   metaDescription: 'Check today’s official Hijri date according to Umm al-Qura calendar with Gregorian equivalent for Saudi Arabia, UAE, and Gulf expats.',
   h1: 'Today’s Hijri Date & Islamic Calendar Conversion',
   intro: 'A quick and accurate tool to check today’s Hijri date based on the Umm al-Qura standard, complete with the Gregorian date match for Gulf residents and expats.',

@@ -488,7 +488,7 @@ export const HomePage: React.FC<HomePageProps> = ({ locale }) => {
             {isAr ? 'دقة وموثوقية وخصوصية' : 'Precision, Trust & Privacy'}
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-            {isAr ? 'لماذا يعتمد مئات الآلاف على حاسبة يومياً؟' : 'Why Users Across the Region Rely on Hasiba'}
+            {isAr ? 'كيف تعمل أدوات حاسبة؟' : 'How Hasiba’s Calculators Work'}
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
             {isAr

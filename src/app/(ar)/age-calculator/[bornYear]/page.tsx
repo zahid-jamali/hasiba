@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return buildMetadata({
     lang: 'ar',
     slug: `age-calculator/${bornYear}`,
-    customTitle: `كم عمري إذا كنت مواليد ${year}؟ حساب العمر بالهجري والميلادي`,
+    customTitle: `كم عمر مواليد ${year}؟ العمر بالهجري والميلادي`,
     customDescription: `احسب عمر مواليد عام ${year} بالتفصيل بالسنوات والأشهر والأيام بالتقويمين الهجري والميلادي مع جدول الأعمار حسب شهر الميلاد وموعد يوم ميلادك القادم.`,
   });
 }
@@ -41,5 +41,5 @@ export default async function ArabicAgeBornYearRoute({ params }: PageProps) {
     notFound();
   }
 
-  return <AgeBornYearPage year={year} locale="ar" />;
+  return <AgeBornYearPage year={year} locale="ar" initialDateIso={new Date().toISOString()} />;
 }

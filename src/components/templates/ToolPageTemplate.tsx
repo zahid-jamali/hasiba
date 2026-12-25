@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { Locale } from '@/i18n/types';
 import { getDictionary } from '@/i18n';
 import { siteConfig } from '@/config/site';
@@ -103,6 +104,15 @@ export const ToolPageTemplate: React.FC<ToolPageTemplateProps> = ({
               </div>
             )}
           </Card>
+
+          {slug === 'age-calculator' && (
+            <Link
+              href={`${homePath}age-calculator/born-1995/`}
+              className="inline-block text-sm font-semibold text-brand-700 underline dark:text-brand-300"
+            >
+              {isAr ? 'كم عمر مواليد 1995؟' : 'How old are people born in 1995?'}
+            </Link>
+          )}
 
           {/* 5. Result area */}
           {resultNode ? (
